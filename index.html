@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vinix Store - Premium Edition</title>
+  <style>
+    :root{
+      --accent:#0300b8;
+      --accent-light:#0400e6;
+      --bg:#0a0a1a;
+      --card:#1a1a2e;
+      --muted:#9ca3af;
+      --text:#ffffff;
+    }
+    
+    *{box-sizing:border-box;margin:0;padding:0}
+    
+    body{
+      font-family:'Segoe UI', Inter, system-ui, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+    
+    #particles-js{
+      position:fixed;
+      width:100%;
+      height:100%;
+      top:0;
+      left:0;
+      z-index:0;
+      background:linear-gradient(135deg, #0300b8 0%, #0a0a1a 100%);
+    }
+    
+    .floating-squares{
+      position:fixed;
+      width:100%;
+      height:100%;
+      top:0;
+      left:0;
+      z-index:0;
+      overflow:hidden;
+      pointer-events:none;
+    }
+    
+    .square{
+      position:absolute;
+      background:rgba(255,255,255,0.03);
+      border:1px solid rgba(3,0,184,0.3);
+      backdrop-filter:blur(2px);
+      animation:float-square 20s infinite ease-in-out;
+    }
+    
+    .square:nth-child(1){
+      width:80px;
+      height:80px;
+      left:10%;
+      top:20%;
+      animation-delay:0s;
+      animation-duration:25s;
+    }
+    
+    .square:nth-child(2){
+      width:60px;
+      height:60px;
+      left:80%;
+      top:10%;
+      animation-delay:-5s;
+      animation-duration:20s;
+    }
+    
+    .square:nth-child(3){
+      width:100px;
+      height:100px;
+      left:50%;
+      top:60%;
+      animation-delay:-10s;
+      animation-duration:30s;
+    }
+    
+    .square:nth-child(4){
+      width:70px;
+      height:70px;
+      left:20%;
+      top:80%;
+      animation-delay:-15s;
+      animation-duration:22s;
+    }
+    
+    .square:nth-child(5){
+      width:90px;
+      height:90px;
+      left:70%;
+      top:70%;
+      animation-delay:-8s;
+      animation-duration:28s;
+    }
+    
+    .square:nth-child(6){
+      width:50px;
+      height:50px;
+      left:40%;
+      top:30%;
+      animation-delay:-12s;
+      animation-duration:18s;
+    }
+    
+    @keyframes float-square{
+      0%, 100%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0.3;
+      }
+      25%{
+        transform:translateY(-30px) rotate(90deg);
+        opacity:0.5;
+      }
+      50%{
+        transform:translateY(-60px) rotate(180deg);
+        opacity:0.3;
+      }
+      75%{
+        transform:translateY(-30px) rotate(270deg);
+        opacity:0.5;
+      }
+    }
+    
+    header{
+      position:relative;
+      z-index:10;
+      background:rgba(3, 0, 184, 0.15);
+      backdrop-filter:blur(20px);
+      -webkit-backdrop-filter:blur(20px);
+      border-bottom:1px solid rgba(255,255,255,0.1);
+      padding:24px 0;
+      animation:slideDown 0.6s ease-out;
+    }
+    
+    @keyframes slideDown{
+      from{transform:translateY(-100%);opacity:0}
+      to{transform:translateY(0);opacity:1}
+    }
+    
+    .container{
+      max-width:1200px;
+      margin:0 auto;
+      padding:0 20px;
+      position:relative;
+      z-index:1;
+    }
+    
+    .top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+    
+    .logo{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      animation:fadeIn 0.8s ease-out 0.2s both;
+    }
+    
+    @keyframes fadeIn{
+      from{opacity:0;transform:translateX(-20px)}
+      to{opacity:1;transform:translateX(0)}
+    }
+    
+    .logo-img{
+      width:50px;
+      height:50px;
+      border-radius:12px;
+      object-fit:cover;
+      box-shadow:0 8px 24px rgba(255,255,255,0.2);
+      animation:pulse 3s ease-in-out infinite;
+    }
+    
+    .header-actions{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    
+    .icon-btn{
+      width:44px;
+      height:44px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:rgba(255,255,255,0.1);
+      backdrop-filter:blur(10px);
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.2);
+      color:#fff;
+      transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration:none;
+    }
+    
+    .icon-btn img{
+      width:22px;
+      height:22px;
+      object-fit:contain;
+      filter:brightness(0) invert(1);
+      transition:transform 0.3s;
+    }
+    
+    .icon-btn:hover{
+      background:rgba(255,255,255,0.2);
+      transform:translateY(-3px);
+      box-shadow:0 8px 24px rgba(255,255,255,0.3);
+    }
+    
+    .icon-btn:hover img{
+      transform:scale(1.15) rotate(5deg);
+    }
+    
+    @keyframes pulse{
+      0%, 100%{transform:scale(1);box-shadow:0 8px 24px rgba(255,255,255,0.2)}
+      50%{transform:scale(1.05);box-shadow:0 12px 32px rgba(255,255,255,0.3)}
+    }
+    
+    h1{
+      font-size:26px;
+      font-weight:700;
+      letter-spacing:-0.5px;
+      background:linear-gradient(135deg, #fff 0%, #b8b8ff 100%);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+    
+    .subtitle{
+      font-size:14px;
+      color:rgba(255,255,255,0.7);
+      margin-top:4px;
+    }
+    
+    main{
+      position:relative;
+      z-index:1;
+      padding:60px 0 40px;
+    }
+    
+    .controls{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:40px;
+      animation:fadeIn 0.8s ease-out 0.6s both;
+      padding-top:10px;
+    }
+    
+    .tabs{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    
+    .tab{
+      padding:12px 24px;
+      background:rgba(255,255,255,0.05);
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:16px;
+      cursor:pointer;
+      font-weight:600;
+      color:rgba(255,255,255,0.8);
+      transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position:relative;
+      overflow:hidden;
+      animation:slideUp 0.6s ease-out both;
+      animation-delay:calc(var(--tab-index) * 0.1s);
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    
+    .tab img{
+      width:20px;
+      height:20px;
+      object-fit:contain;
+      filter:brightness(0) invert(1) opacity(0.8);
+      transition:all 0.3s;
+    }
+    
+    .tab:hover img,
+    .tab.active img{
+      filter:brightness(0) invert(1) opacity(1);
+      transform:scale(1.1) rotate(5deg);
+    }
+    
+    @keyframes slideUp{
+      from{opacity:0;transform:translateY(20px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    
+    .tab::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:-100%;
+      width:100%;
+      height:100%;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      transition:left 0.5s;
+    }
+    
+    .tab::after{
+      content:'';
+      position:absolute;
+      bottom:0;
+      left:50%;
+      width:0;
+      height:2px;
+      background:linear-gradient(90deg, var(--accent), var(--accent-light));
+      transform:translateX(-50%);
+      transition:width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .tab:hover::before{
+      left:100%;
+    }
+    
+    .tab:hover::after{
+      width:80%;
+    }
+    
+    .tab:hover{
+      transform:translateY(-2px);
+      border-color:rgba(255,255,255,0.3);
+      box-shadow:0 8px 24px rgba(3,0,184,0.4);
+    }
+    
+    .tab.active{
+      background:linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+      color:#fff;
+      border-color:var(--accent-light);
+      box-shadow:0 8px 32px rgba(3,0,184,0.5);
+      transform:translateY(-4px) scale(1.05);
+    }
+    
+    .tab.active::after{
+      width:100%;
+    }
+    
+    .total-count{
+      font-size:14px;
+      color:rgba(255,255,255,0.7);
+      background:rgba(255,255,255,0.05);
+      padding:10px 20px;
+      border-radius:12px;
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,0.1);
+      animation:fadeIn 0.8s ease-out 1s both;
+      transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .total-count:hover{
+      background:rgba(255,255,255,0.1);
+      transform:scale(1.05);
+    }
+    
+    .total-count strong{
+      color:#fff;
+      font-size:18px;
+      margin-left:4px;
+    }
+    
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+      gap:24px;
+      animation:fadeIn 0.8s ease-out 0.8s both;
+    }
+    
+    .card{
+      background:rgba(26, 26, 46, 0.6);
+      backdrop-filter:blur(20px);
+      border-radius:20px;
+      overflow:hidden;
+      border:1px solid rgba(3,0,184,0.4);
+      transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      animation:scaleIn 0.5s ease-out both;
+      animation-delay:calc(var(--card-index) * 0.1s);
+      cursor:pointer;
+    }
+    
+    @keyframes scaleIn{
+      from{opacity:0;transform:scale(0.9) translateY(20px)}
+      to{opacity:1;transform:scale(1) translateY(0)}
+    }
+    
+    .card:hover{
+      transform:translateY(-12px) scale(1.02);
+      border-color:rgba(3,0,184,0.8);
+      box-shadow:0 20px 60px rgba(3,0,184,0.4);
+    }
+    
+    .card img{
+      width:100%;
+      height:200px;
+      object-fit:cover;
+      display:block;
+      transition:transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border:3px solid rgba(3,0,184,0.4);
+      border-radius:16px;
+      margin:8px;
+      width:calc(100% - 16px);
+      box-shadow:0 4px 16px rgba(3,0,184,0.3);
+    }
+    
+    .card:hover img{
+      transform:scale(1.05);
+      border-color:rgba(3,0,184,0.7);
+      box-shadow:0 8px 24px rgba(3,0,184,0.5);
+    }
+    
+    .card-body{
+      padding:20px;
+    }
+    
+    .card-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      margin-bottom:12px;
+    }
+    
+    .name{
+      font-weight:700;
+      font-size:20px;
+      margin-bottom:4px;
+      color:#fff;
+      background:linear-gradient(135deg, #ffffff 0%, #b8b8ff 100%);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      letter-spacing:-0.3px;
+      line-height:1.3;
+      text-shadow:0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .plan{
+      color:rgba(255,255,255,0.9);
+      font-size:13px;
+      background:rgba(3,0,184,0.3);
+      backdrop-filter:blur(10px);
+      padding:4px 10px;
+      border-radius:8px;
+      display:inline-block;
+      margin-top:4px;
+      border:1px solid rgba(3,0,184,0.4);
+      font-weight:500;
+    }
+    
+    .badge{
+      display:inline-block;
+      padding:6px 12px;
+      border-radius:20px;
+      font-size:11px;
+      font-weight:600;
+      text-transform:uppercase;
+      letter-spacing:0.5px;
+      animation:fadeIn 0.5s ease-out;
+    }
+    
+    .status-online{
+      background:rgba(16, 185, 129, 0.2);
+      color:#10b981;
+      border:1px solid rgba(16, 185, 129, 0.3);
+      animation:pulse-status 2s ease-in-out infinite;
+    }
+    
+    .status-offline{
+      background:rgba(239, 68, 68, 0.2);
+      color:#ef4444;
+      border:1px solid rgba(239, 68, 68, 0.3);
+    }
+    
+    @keyframes pulse-status{
+      0%, 100%{box-shadow:0 0 0 0 rgba(16, 185, 129, 0.4)}
+      50%{box-shadow:0 0 0 4px rgba(16, 185, 129, 0)}
+    }
+    
+    .price{
+      font-size:24px;
+      color:#fff;
+      font-weight:800;
+      margin:12px 0;
+      background:linear-gradient(135deg, #fff 0%, var(--accent-light) 100%);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+    
+    .actions{
+      margin-top:16px;
+    }
+    
+    .btn{
+      width:100%;
+      padding:14px 20px;
+      border-radius:14px;
+      border:0;
+      cursor:pointer;
+      font-weight:700;
+      font-size:15px;
+      transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position:relative;
+      overflow:hidden;
+    }
+    
+    .btn::before{
+      content:'';
+      position:absolute;
+      top:50%;
+      left:50%;
+      width:0;
+      height:0;
+      border-radius:50%;
+      background:rgba(255,255,255,0.3);
+      transform:translate(-50%, -50%);
+      transition:width 0.6s, height 0.6s;
+    }
+    
+    .btn:hover::before{
+      width:300px;
+      height:300px;
+    }
+    
+    .btn-buy{
+      background:linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+      color:#fff;
+      box-shadow:0 8px 24px rgba(3,0,184,0.3);
+    }
+    
+    .btn-buy:hover{
+      transform:translateY(-2px);
+      box-shadow:0 12px 32px rgba(3,0,184,0.5);
+    }
+    
+    .btn-disabled{
+      background:rgba(107, 114, 128, 0.3);
+      color:rgba(255,255,255,0.4);
+      cursor:not-allowed;
+    }
+    
+    .btn-disabled:hover{
+      transform:none;
+      box-shadow:none;
+    }
+    
+    .loading{
+      text-align:center;
+      padding:60px 20px;
+      color:rgba(255,255,255,0.7);
+    }
+    
+    .spinner{
+      width:50px;
+      height:50px;
+      margin:0 auto 20px;
+      border:4px solid rgba(255,255,255,0.1);
+      border-top-color:var(--accent-light);
+      border-radius:50%;
+      animation:spin 1s linear infinite;
+    }
+    
+    @keyframes spin{
+      to{transform:rotate(360deg)}
+    }
+    
+    .empty-state{
+      grid-column:1/-1;
+      padding:60px 20px;
+      text-align:center;
+      color:rgba(255,255,255,0.5);
+      animation:fadeIn 0.5s ease-out;
+    }
+    
+    footer{
+      margin:60px 0 40px;
+      text-align:center;
+      color:rgba(255,255,255,0.5);
+      font-size:13px;
+      position:relative;
+      z-index:1;
+    }
+    
+    footer code{
+      background:rgba(255,255,255,0.1);
+      padding:2px 8px;
+      border-radius:6px;
+      font-family:'Courier New', monospace;
+    }
+    
+    @media (max-width:768px){
+      .top{flex-direction:column;align-items:flex-start}
+      .header-actions{margin-top:12px;width:100%}
+      .controls{flex-direction:column;align-items:flex-start;gap:16px}
+      .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+      h1{font-size:22px}
+    }
+  </style>
+</head>
+<body>
+  <div id="particles-js"></div>
+  
+  <div class="floating-squares">
+    <div class="square"></div>
+    <div class="square"></div>
+    <div class="square"></div>
+    <div class="square"></div>
+    <div class="square"></div>
+    <div class="square"></div>
+  </div>
+
+  <header>
+    <div class="container top">
+      <div class="logo">
+        <img src="https://cdn.discordapp.com/attachments/1271258024832663633/1447031273309605999/fotor-2025120622524.png?ex=693ac1a4&is=69397024&hm=4cd1b3e3db742c4007abb851717fa92ca36d88b3355a0eaa4cb32a7efe300862&" alt="Logo" class="logo-img" onerror="this.style.display='none'">
+        <div>
+          <h1>VINI STORE</h1>
+          <div class="subtitle">LOJA · OFICIAL</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="https://instagram.com/vinistr21" target="_blank" class="icon-btn" title="Instagram">
+          <img src="https://cdn.discordapp.com/attachments/1271258024832663633/1440938614031777924/icons8-logo-discord-50_1.png?ex=693b00e8&is=6939af68&hm=a5df131335218b03c595b76c18071dfeccfbab8bef92b356030aff7bdc513062&" alt="Instagram">
+        </a>
+        <a href="https://wa.me/5521995621381" target="_blank" class="icon-btn" title="WhatsApp">
+          <img src="https://cdn.discordapp.com/attachments/1271258024832663633/1440938613641711696/icons8-whatsapp-50.png?ex=693b00e8&is=6939af68&hm=34938514b35cc6dd81f5ffa997a9473f75122b1ef315e3336eb20df011d5bd42&" alt="WhatsApp">
+        </a>
+        <a href="a" target="_blank" class="icon-btn" title="Suporte">
+          <img src="https://cdn.discordapp.com/attachments/1271258024832663633/1441178558012588133/suporte-tecnico.png?ex=693a8ee0&is=69393d60&hm=94ff2b7b2ecb0d844f9936ed2c164b91a7d2b498d6bca6b97f0c4120ec573b5f&" alt="Suporte">
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="controls">
+      <div class="tabs" id="tabs"></div>
+      <div class="total-count">
+        Total: <strong id="totalCount">0</strong> produtos
+      </div>
+    </div>
+
+    <div id="grid" class="grid">
+      <div class="loading">
+        <div class="spinner"></div>
+        <div>Conectando ao Firebase...</div>
+      </div>
+    </div>
+
+    <footer>
+      <p><code>VINI STORE, O MELHOR!!</code></p>
+      <p style="margin-top:8px"><kbd style="background:rgba(255,255,255,0.1);padding:2px 6px;border-radius:4px">🔥 Firebase • Tempo Real</kbd></p>
+    </footer>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
+    import { getFirestore, collection, onSnapshot, query } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAMm_R933O-Bs1CkTt777eHVAlyk54iwQw",
+      authDomain: "vini-store-52b40.firebaseapp.com",
+      projectId: "vini-store-52b40",
+      storageBucket: "vini-store-52b40.firebasestorage.app",
+      messagingSenderId: "630817582904",
+      appId: "1:630817582904:web:0e57f19ac6142b1d949bcd",
+      measurementId: "G-YW6YM2JQFV"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const CATEGORIES = ["IPHONE / IOS","ANDROID","EMULADOR / PC","OUTROS"];
+    const CATEGORY_ICONS = {
+      "IPHONE / IOS": "https://cdn.discordapp.com/attachments/1271258024832663633/1440811687136464998/icons8-mac-os-24.png?ex=693a8ab3&is=69393933&hm=b2116ba072d33ac6a0288d3239239813042d97818ce9ca92b7cd2e19fbd7faa5&",
+      "ANDROID": "https://cdn.discordapp.com/attachments/1271258024832663633/1440811685819711670/icons8-android-os-48.png?ex=693a8ab2&is=69393932&hm=6713a40e8bc74cd5871bbc0894598d400f7e074cc22cea56a4feb111d166a979&",
+      "EMULADOR / PC": "https://cdn.discordapp.com/attachments/1271258024832663633/1440942148546592800/icons8-imac-64.png?ex=693b0433&is=6939b2b3&hm=f8b5cc2fdeae356b263cfb19a063558f09491e506de1e6ebc126fd705a7fb7cb&",
+      "OUTROS": "https://cdn.discordapp.com/attachments/1271258024832663633/1440943737021792376/icons8-caixa-vazia-64.png?ex=693b05ae&is=6939b42e&hm=83dfec3559db512fbfd644dd184b09a015416993b8b9ac72494ea357d9fc1827&"
+    };
+
+    const tabsEl = document.getElementById('tabs');
+    const gridEl = document.getElementById('grid');
+    const totalCountEl = document.getElementById('totalCount');
+
+    let products = [];
+    let activeCategory = CATEGORIES[0];
+
+    particlesJS('particles-js', {
+      particles: {
+        number: { value: 80, density: { enable: true, value_area: 800 } },
+        color: { value: '#ffffff' },
+        shape: { type: 'circle' },
+        opacity: { value: 0.5, random: true, anim: { enable: true, speed: 1, opacity_min: 0.1 } },
+        size: { value: 3, random: true, anim: { enable: true, speed: 2, size_min: 0.1 } },
+        line_linked: {
+          enable: true,
+          distance: 150,
+          color: '#ffffff',
+          opacity: 0.4,
+          width: 1
+        },
+        move: {
+          enable: true,
+          speed: 2,
+          direction: 'none',
+          random: false,
+          straight: false,
+          out_mode: 'out',
+          bounce: false
+        }
+      },
+      interactivity: {
+        detect_on: 'canvas',
+        events: {
+          onhover: { enable: true, mode: 'repulse' },
+          onclick: { enable: true, mode: 'push' }
+        },
+        modes: {
+          repulse: { distance: 100, duration: 0.4 },
+          push: { particles_nb: 4 }
+        }
+      },
+      retina_detect: true
+    });
+
+    // Real-time listener
+    const q = query(collection(db, "products"));
+    onSnapshot(q, (snapshot) => {
+      products = [];
+      snapshot.forEach((doc) => {
+        products.push({ id: doc.id, ...doc.data() });
+      });
+      update();
+    }, (error) => {
+      gridEl.innerHTML = `<div class="empty-state">
+        <div style="font-size:48px;margin-bottom:16px">⚠️</div>
+        <div style="font-size:18px">Erro ao conectar ao Firebase</div>
+        <div class="muted" style="margin-top:8px">${error.message}</div>
+      </div>`;
+    });
+
+    function createTabs(){
+      tabsEl.innerHTML = '';
+      CATEGORIES.forEach((cat, index) => {
+        const b = document.createElement('button');
+        b.className = 'tab' + (cat===activeCategory? ' active':'');
+        b.style.setProperty('--tab-index', index);
+        
+        const icon = document.createElement('img');
+        icon.src = CATEGORY_ICONS[cat];
+        icon.alt = cat;
+        b.appendChild(icon);
+        
+        const text = document.createElement('span');
+        text.textContent = cat;
+        b.appendChild(text);
+        
+        b.addEventListener('click', ()=>{ 
+          activeCategory = cat; 
+          update(); 
+        });
+        tabsEl.appendChild(b);
+      });
+    }
+
+    function formatPrice(v){
+      if(typeof v === 'number'){
+        return v.toLocaleString('pt-BR', {style:'currency',currency:'BRL'});
+      }
+      return String(v).startsWith('R$') ? v : `R$ ${v}`;
+    }
+
+    function renderGrid(){
+      const list = products.filter(p => CATEGORIES.includes(p.category) && p.category === activeCategory);
+      gridEl.innerHTML = '';
+      totalCountEl.textContent = list.length;
+      
+      if(list.length===0){
+        gridEl.innerHTML = `<div class="empty-state">
+          <div style="font-size:48px;margin-bottom:16px">📦</div>
+          <div style="font-size:18px">Nenhum produto nessa categoria</div>
+        </div>`;
+        return;
+      }
+
+      list.forEach((p, index) => {
+        const card = document.createElement('div');
+        card.className='card';
+        card.style.setProperty('--card-index', index);
+        
+        const img = document.createElement('img');
+        img.alt = p.name;
+        img.src = p.banner || 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23333" width="400" height="300"/%3E%3Ctext fill="%23666" font-size="20" x="50%25" y="50%25" text-anchor="middle" dy=".3em"%3ESem imagem%3C/text%3E%3C/svg%3E';
+        card.appendChild(img);
+        
+        const body = document.createElement('div');
+        body.className='card-body';
+        
+        const header = document.createElement('div');
+        header.className='card-header';
+        header.innerHTML = `
+          <div>
+            <div class="name">${escapeHtml(p.name || '')}</div>
+            <div class="plan">${escapeHtml(p.plan || '')}</div>
+          </div>
+          <div>
+            <span class="badge ${p.status==='online'? 'status-online':'status-offline'}">
+              ${p.status==='online'? '● Online':'● Offline'}
+            </span>
+          </div>
+        `;
+        body.appendChild(header);
+        
+        const price = document.createElement('div');
+        price.className='price';
+        price.textContent = formatPrice(p.price);
+        body.appendChild(price);
+
+        const actions = document.createElement('div');
+        actions.className='actions';
+        
+        const buy = document.createElement('button');
+        buy.className = 'btn ' + (p.status === 'online' ? 'btn-buy' : 'btn-disabled');
+        buy.innerHTML = `<span style="position:relative;z-index:1">${p.status==='online'? 'Comprar Agora':'Offline'}</span>`;
+        
+        if(p.status === 'online' && p.buy_link){
+          buy.addEventListener('click', (e)=>{
+            e.stopPropagation();
+            window.open(p.buy_link,'_blank');
+          });
+        }
+
+        actions.appendChild(buy);
+        body.appendChild(actions);
+        card.appendChild(body);
+        gridEl.appendChild(card);
+      });
+    }
+
+    function escapeHtml(s){
+      return String(s||'').replace(/[&<>"']/g, c => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"
+      })[c]);
+    }
+
+    function update(){
+      createTabs();
+      renderGrid();
+    }
+
+    createTabs();
+  </script>
+</body>
+</html>
